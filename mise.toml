@@ -10,6 +10,10 @@ run = "npm ci || npm install"
 description = "Build in watch mode for local extension development"
 run = "npm run build:dev"
 
+[tasks.brave]
+description = "Build extension and launch Brave with WhatsHide preloaded for manual testing"
+run = "./scripts/open-brave.sh"
+
 [tasks.build]
 description = "Build minimized production extension (strips data-testid)"
 run = "npm run build"
