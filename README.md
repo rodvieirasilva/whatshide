@@ -2,8 +2,11 @@
 
 [![CI](https://github.com/rodvieirasilva/whatshide/actions/workflows/ci.yml/badge.svg)](https://github.com/rodvieirasilva/whatshide/actions/workflows/ci.yml)
 [![Release](https://github.com/rodvieirasilva/whatshide/actions/workflows/release.yml/badge.svg)](https://github.com/rodvieirasilva/whatshide/actions/workflows/release.yml)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install%20%26%20Reviews-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews)
 
 **WhatsHide** is a lightweight, open-source Manifest V3 Chrome extension that hides private chats on WhatsApp Web using keyword filters and optional password protection — built with **Vite + TypeScript** and **zero runtime dependencies**.
+
+**[Install WhatsHide from the Chrome Web Store →](https://chromewebstore.google.com/detail/whatshide/hooppjkiofnpgbmokmcpppihhjdmjlbk/reviews)**
 
 ![WhatsHide Demo](docs/demo.gif)
 
