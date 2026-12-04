@@ -188,7 +188,7 @@
           ></p>
         </form>
 
-        <div class="wh-actions">
+        <div class="wh-actions wh-actions--split">
           <button
             id="clear-inactive-btn"
             class="wh-btn wh-btn--secondary"
@@ -200,7 +200,7 @@
           </button>
           <button
             id="clear-all-btn"
-            class="wh-btn wh-btn--danger"
+            class="wh-btn wh-btn--danger-outline"
             type="button"
             data-i18n="scopeBtnClearAll"
             data-testid="clear-all-btn"
@@ -220,7 +220,7 @@
         <p class="wh-desc" data-i18n="securityDesc">
           Protect your hidden keyword list with a password.
         </p>
-        <form id="security-form" novalidate data-testid="security-form">
+        <form id="security-form" class="wh-form-stack" novalidate data-testid="security-form">
           <label class="sr-only" for="security-password-input" data-i18n="scopePlaceNewpw">
             Password here
           </label>
@@ -245,7 +245,7 @@
               <span data-icon="eye" aria-hidden="true"></span>
             </button>
           </div>
-          <div class="wh-actions" style="margin-top: 10px">
+          <div class="wh-actions">
             <button
               class="wh-btn wh-btn--primary"
               type="submit"

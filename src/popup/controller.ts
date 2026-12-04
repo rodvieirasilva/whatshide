@@ -132,9 +132,12 @@ export async function initPopup(doc: Document = document): Promise<void> {
   };
 
   const renderWords = (): void => {
-    badge.textContent = String(countActiveWords(words));
+    const activeCount = countActiveWords(words);
+    badge.textContent = String(activeCount);
     wordList.replaceChildren();
     emptyState.hidden = words.length > 0;
+    clearInactiveBtn.disabled = activeCount === words.length;
+    clearAllBtn.disabled = words.length === 0;
 
     words.forEach((word, index) => {
       const item = doc.createElement('li');

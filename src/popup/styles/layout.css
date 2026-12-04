@@ -109,6 +109,12 @@
   gap: 12px;
 }
 
+.wh-main > [role="tabpanel"] {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .wh-footer {
   padding: 10px 16px;
   border-top: 1px solid var(--wh-border);
