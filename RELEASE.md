@@ -26,13 +26,13 @@ The [release.yml](.github/workflows/release.yml) workflow automatically uploads 
    gcloud services enable chromewebstore.googleapis.com
    ```
 2. Create an OAuth 2.0 Client ID (Desktop or Web application) in the Google Cloud Console under **APIs & Services -> Credentials**.
-3. Obtain a refresh token for the `https://www.googleapis.com/auth/chromewebstore` scope and store the four values in GitHub Actions Secrets:
+3. Obtain a refresh token for the `https://www.googleapis.com/auth/chromewebstore` scope, place the four values in a local `.env` file (copied from `.env.example`, never committed), and sync them to GitHub Actions Secrets:
    ```bash
-   gh secret set CWS_EXTENSION_ID
-   gh secret set CWS_CLIENT_ID
-   gh secret set CWS_CLIENT_SECRET
-   gh secret set CWS_REFRESH_TOKEN
+   mise run secrets:sync
+   # Or pass a custom env file path:
+   ./scripts/sync-gh-secrets.sh /path/to/whatshide.env
    ```
+   If no `.env` file is present, `mise run secrets:sync` prompts securely for each secret and uploads it via `gh secret set`.
 
 ## 3. Cutting a Release
 

@@ -37,6 +37,10 @@ gitleaks git --no-banner
 gitleaks dir --no-banner
 """
 
+[tasks."secrets:sync"]
+description = "Sync Chrome Web Store secrets from .env (or prompts) to GitHub Actions"
+run = "./scripts/sync-gh-secrets.sh"
+
 [tasks.test]
 description = "Run Vitest unit and integration tests with >=80% coverage enforcement"
 run = "npm run test:coverage"
