@@ -54,31 +54,79 @@ try {
       <head>
         <meta charset="utf-8" />
         <style>
-          body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0b141a; color: #e9edef; display: flex; height: 800px; width: 1280px; }
-          .wa-sidebar { width: 420px; border-right: 1px solid #222e35; background: #111b21; display: flex; flex-direction: column; }
-          .wa-header { padding: 18px 20px; background: #202c33; font-weight: 700; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
-          .wa-chat { padding: 16px 20px; border-bottom: 1px solid #222e35; display: flex; align-items: center; gap: 14px; }
+          * { box-sizing: border-box; }
+          body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0b141a; color: #e9edef; display: flex; flex-direction: column; height: 800px; width: 1280px; overflow: hidden; }
+          .browser-chrome { background: #1f2226; border-bottom: 1px solid #30343a; flex-shrink: 0; }
+          .browser-tabs { display: flex; align-items: flex-end; gap: 10px; padding: 8px 14px 0; background: #16181b; }
+          .window-dots { display: flex; gap: 7px; padding-bottom: 10px; margin-right: 6px; }
+          .dot { width: 11px; height: 11px; border-radius: 50%; }
+          .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+          .tab { background: #1f2226; color: #e9edef; font-size: 12px; font-weight: 500; padding: 8px 16px; border-radius: 8px 8px 0 0; display: flex; align-items: center; gap: 8px; }
+          .tab-dot { width: 8px; height: 8px; border-radius: 50%; background: #25d366; }
+          .browser-toolbar { display: flex; align-items: center; gap: 12px; padding: 7px 14px; }
+          .nav-btns { display: flex; gap: 10px; color: #8b949e; font-size: 14px; }
+          .omnibox { flex: 1; background: #111316; border: 1px solid #2e3338; border-radius: 999px; padding: 5px 14px; font-size: 12.5px; color: #c9d1d9; display: flex; align-items: center; gap: 8px; }
+          .lock { color: #8b949e; font-size: 11px; }
+          .ext-tray { display: flex; align-items: center; gap: 8px; padding-left: 6px; }
+          .ext-btn { width: 30px; height: 30px; border-radius: 6px; background: #31363d; border: 1px solid #484f58; display: grid; place-items: center; padding: 4px; }
+          .ext-btn svg { width: 20px; height: 20px; display: block; }
+          .wa-viewport { flex: 1; display: flex; position: relative; min-height: 0; }
+          .wa-sidebar { width: 410px; border-right: 1px solid #222e35; background: #111b21; display: flex; flex-direction: column; }
+          .wa-header { padding: 14px 18px; background: #202c33; font-weight: 700; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
+          .wa-chat { padding: 14px 18px; border-bottom: 1px solid #222e35; display: flex; align-items: center; gap: 14px; }
           .wa-chat.hidden { display: none; }
           .wa-avatar { width: 44px; height: 44px; border-radius: 50%; background: #00a884; display: grid; place-items: center; font-weight: 700; color: #111b21; flex-shrink: 0; }
           .wa-name { font-weight: 600; font-size: 15px; }
           .wa-msg { font-size: 13px; color: #8696a0; margin-top: 3px; }
-          .wa-main { flex: 1; display: flex; align-items: center; justify-content: center; background: #0b141a; position: relative; }
-          .popup-shot { width: 380px; height: 480px; border-radius: 14px; box-shadow: 0 24px 64px rgba(0,0,0,0.55); display: block; }
-          .badge { position: absolute; top: 24px; left: 28px; background: #202c33; padding: 8px 14px; border-radius: 999px; font-size: 13px; color: #00a884; font-weight: 600; }
+          .wa-main { flex: 1; display: flex; flex-direction: column; background: #0b141a; position: relative; }
+          .wa-chat-header { padding: 14px 20px; background: #202c33; border-bottom: 1px solid #222e35; display: flex; align-items: center; gap: 12px; }
+          .wa-messages { flex: 1; padding: 24px 32px; display: flex; flex-direction: column; gap: 12px; }
+          .bubble { max-width: 380px; padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.4; }
+          .bubble.in { background: #202c33; align-self: flex-start; }
+          .bubble.out { background: #005c4b; align-self: flex-start; margin-left: 40px; }
+          .status-pill { position: absolute; bottom: 20px; left: 24px; background: #202c33; border: 1px solid #2a3942; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; color: #00a884; font-weight: 600; }
+          .popup-anchor { position: absolute; top: 8px; right: 16px; z-index: 10; }
+          .popup-shot { width: 380px; height: 480px; border-radius: 12px; box-shadow: 0 20px 56px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.12); display: block; }
         </style>
       </head>
       <body>
-        <aside class="wa-sidebar">
-          <div class="wa-header"><span>WhatsApp Web</span><span style="font-size:12px;color:#8696a0">WhatsHide v3.0</span></div>
-          <div class="wa-chat ${hiddenMode === 'family' || hiddenMode === 'all' ? 'hidden' : ''}"><div class="wa-avatar">FA</div><div><div class="wa-name">Family Group</div><div class="wa-msg">Dinner at 8pm tonight!</div></div></div>
-          <div class="wa-chat"><div class="wa-avatar" style="background:#53bdeb">EN</div><div><div class="wa-name">Engineering Team</div><div class="wa-msg">Release v3.0.0 is ready</div></div></div>
-          <div class="wa-chat ${hiddenMode === 'all' ? 'hidden' : ''}"><div class="wa-avatar" style="background:#f59e0b">PR</div><div><div class="wa-name">Private Notes</div><div class="wa-msg">Confidential project ideas</div></div></div>
-          <div class="wa-chat"><div class="wa-avatar" style="background:#a78bfa">DS</div><div><div class="wa-name">Design Sync</div><div class="wa-msg">Updated SVG icons look crisp</div></div></div>
-        </aside>
-        <section class="wa-main">
-          <div class="badge">${hiddenMode ? 'Private chats hidden by WhatsHide' : 'All chats visible'}</div>
-          <img class="popup-shot" src="data:image/png;base64,${popupPng}" alt="WhatsHide popup" />
-        </section>
+        <header class="browser-chrome">
+          <div class="browser-tabs">
+            <div class="window-dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div>
+            <div class="tab"><span class="tab-dot"></span>WhatsApp Web</div>
+          </div>
+          <div class="browser-toolbar">
+            <div class="nav-btns"><span>&larr;</span><span>&rarr;</span><span>&#8635;</span></div>
+            <div class="omnibox"><span class="lock">&#128274;</span><span>https://web.whatsapp.com</span></div>
+            <div class="ext-tray">
+              <div class="ext-btn" title="WhatsHide">${LOGO_SVG}</div>
+            </div>
+          </div>
+        </header>
+        <div class="wa-viewport">
+          <aside class="wa-sidebar">
+            <div class="wa-header"><span>Chats</span><span style="font-size:12px;color:#8696a0">WhatsApp Web</span></div>
+            <div class="wa-chat ${hiddenMode === 'family' || hiddenMode === 'all' ? 'hidden' : ''}"><div class="wa-avatar">FA</div><div><div class="wa-name">Family Group</div><div class="wa-msg">Dinner at 8pm tonight!</div></div></div>
+            <div class="wa-chat"><div class="wa-avatar" style="background:#53bdeb">EN</div><div><div class="wa-name">Engineering Team</div><div class="wa-msg">Release v3.0.0 is ready</div></div></div>
+            <div class="wa-chat ${hiddenMode === 'all' ? 'hidden' : ''}"><div class="wa-avatar" style="background:#f59e0b">PR</div><div><div class="wa-name">Private Notes</div><div class="wa-msg">Confidential project ideas</div></div></div>
+            <div class="wa-chat"><div class="wa-avatar" style="background:#a78bfa">DS</div><div><div class="wa-name">Design Sync</div><div class="wa-msg">Updated SVG icons look crisp</div></div></div>
+          </aside>
+          <section class="wa-main">
+            <div class="wa-chat-header">
+              <div class="wa-avatar" style="background:#53bdeb;width:36px;height:36px;font-size:13px">EN</div>
+              <div><div class="wa-name" style="font-size:14px">Engineering Team</div><div class="wa-msg" style="margin:0;font-size:12px">online</div></div>
+            </div>
+            <div class="wa-messages">
+              <div class="bubble in">Hey! Are we ready to ship WhatsHide v3.0.0?</div>
+              <div class="bubble out">All tests and accessibility checks passed!</div>
+              <div class="bubble in">Awesome, sharing my screen in the meeting now.</div>
+            </div>
+            <div class="status-pill">${hiddenMode ? 'Private chats hidden by WhatsHide' : 'All chats visible'}</div>
+          </section>
+          <div class="popup-anchor">
+            <img class="popup-shot" src="data:image/png;base64,${popupPng}" alt="WhatsHide popup" />
+          </div>
+        </div>
       </body>
       </html>
     `);
