@@ -53,7 +53,7 @@
 body {
   margin: 0;
   width: 380px;
-  min-height: 440px;
+  min-height: max(440px, 100vh);
   background: var(--wh-bg);
   color: var(--wh-text);
   font-family: var(--wh-font);
