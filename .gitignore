@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-test/
+coverage/
+test-results/
+playwright-report/
+*.zip
+.env
+.env.*
+!.env.example
+.DS_Store
+resources(do not compile this)/

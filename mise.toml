@@ -1,0 +1,69 @@
+[tools]
+node = "latest"
+gitleaks = "latest"
+
+[tasks.install]
+description = "Install npm dependencies"
+run = "npm ci || npm install"
+
+[tasks.dev]
+description = "Build in watch mode for local extension development"
+run = "npm run build:dev"
+
+[tasks.build]
+description = "Build minimized production extension (strips data-testid)"
+run = "npm run build"
+
+[tasks."build:test"]
+description = "Build extension with data-testid attributes preserved for E2E tests"
+run = "npm run build:test"
+
+[tasks.lint]
+description = "Run Biome lint/format/a11y check, TypeScript typecheck, and Knip unused-code check"
+run = """
+npm run lint
+npm run typecheck
+npm run knip
+"""
+
+[tasks.format]
+description = "Auto-format and apply safe Biome fixes"
+run = "npm run format"
+
+[tasks.secrets]
+description = "Scan working tree and git history with Gitleaks"
+run = """
+gitleaks git --no-banner
+gitleaks dir --no-banner
+"""
+
+[tasks.test]
+description = "Run Vitest unit and integration tests with >=80% coverage enforcement"
+run = "npm run test:coverage"
+
+[tasks."test:e2e"]
+description = "Build test bundle and run Playwright E2E + axe accessibility tests"
+run = """
+npm run build:test
+npm run test:e2e
+"""
+
+[tasks.assets]
+description = "Generate PNG extension icons and favicon from src/assets/logo.svg"
+run = "./scripts/generate-assets.sh"
+
+[tasks.prints]
+description = "Generate Chrome Web Store screenshots and README demo GIF"
+run = "./scripts/generate-prints.sh"
+
+[tasks.package]
+description = "Build production extension and create Chrome Web Store zip package"
+run = "./scripts/package.sh"
+
+[tasks.deploy]
+description = "Upload and publish packaged extension to Chrome Web Store"
+run = "./scripts/deploy-cws.sh"
+
+[tasks.check]
+description = "Run all quality, security, test, and packaging gates"
+depends = ["secrets", "lint", "test", "test:e2e", "package"]

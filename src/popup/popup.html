@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsHide</title>
+    <link rel="icon" href="./favicon.ico" />
+  </head>
+  <body>
+    <header class="wh-header">
+      <a
+        class="wh-brand"
+        href="https://github.com/rodvieirasilva/whatshide"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="brand-link"
+      >
+        <span class="wh-brand-logo" data-icon="logo" aria-hidden="true"></span>
+        <h1 class="wh-brand-title">WhatsHide</h1>
+      </a>
+      <span
+        id="active-count-badge"
+        class="wh-badge"
+        aria-live="polite"
+        data-testid="active-count-badge"
+      >0</span>
+    </header>
+
+    <nav aria-label="WhatsHide sections">
+      <div
+        id="popup-tabs"
+        class="wh-tabs"
+        role="tablist"
+        aria-label="WhatsHide sections"
+        data-testid="popup-tabs"
+      >
+        <button
+          id="tab-keywords"
+          class="wh-tab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-keywords"
+          data-tab="keywords"
+          data-testid="tab-keywords"
+        >
+          <span data-icon="sliders" aria-hidden="true"></span>
+          <span data-i18n="tabKeywords">Keywords</span>
+        </button>
+        <button
+          id="tab-security"
+          class="wh-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-security"
+          data-tab="security"
+          data-testid="tab-security"
+        >
+          <span data-icon="shield" aria-hidden="true"></span>
+          <span data-i18n="tabSecurity">Security</span>
+        </button>
+        <button
+          id="tab-about"
+          class="wh-tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-about"
+          data-tab="about"
+          data-testid="tab-about"
+        >
+          <span data-icon="info" aria-hidden="true"></span>
+          <span data-i18n="tabAbout">About</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="wh-main">
+      <section
+        id="login-view"
+        class="wh-lock-card"
+        hidden
+        aria-labelledby="login-heading"
+        data-testid="login-view"
+      >
+        <h2 id="login-heading" class="wh-lock-heading">
+          <span data-icon="lock" aria-hidden="true"></span>
+          <span data-i18n="loginTitle">WhatsHide is locked</span>
+        </h2>
+        <form id="login-form" novalidate data-testid="login-form">
+          <label class="sr-only" for="login-password-input" data-i18n="scopePlaceNewpw">
+            Password here
+          </label>
+          <div class="wh-input-group">
+            <input
+              id="login-password-input"
+              class="wh-input"
+              type="password"
+              autocomplete="current-password"
+              data-i18n-placeholder="scopePlaceNewpw"
+              placeholder="Password here"
+              data-testid="login-password-input"
+            />
+            <button
+              id="login-toggle-visibility"
+              class="wh-icon-btn"
+              type="button"
+              data-i18n-aria-label="togglePasswordVisibility"
+              aria-label="Toggle password visibility"
+              data-testid="login-toggle-visibility"
+            >
+              <span data-icon="eye" aria-hidden="true"></span>
+            </button>
+            <button
+              class="wh-btn wh-btn--primary"
+              type="submit"
+              data-i18n="btnUnlock"
+              data-testid="login-submit"
+            >
+              Unlock
+            </button>
+          </div>
+          <p
+            id="login-error"
+            class="wh-alert wh-alert--error"
+            role="alert"
+            hidden
+            data-i18n="scopeErrWrong"
+            data-testid="login-error"
+          >
+            Password invalid!
+          </p>
+        </form>
+      </section>
+
+      <section
+        id="panel-keywords"
+        role="tabpanel"
+        aria-labelledby="tab-keywords"
+        data-testid="panel-keywords"
+      >
+        <p class="wh-desc" data-i18n="scopeDesc">Use the toggle button to hide/show chats</p>
+
+        <ul id="word-list" class="wh-list" data-testid="word-list"></ul>
+        <p
+          id="empty-state"
+          class="wh-empty"
+          hidden
+          data-i18n="emptyState"
+          data-testid="empty-state"
+        >
+          No keywords yet. Add a word below to hide matching chats.
+        </p>
+
+        <form id="add-word-form" novalidate data-testid="add-word-form">
+          <label class="sr-only" for="word-input" data-i18n="scopePlaceNewWord">
+            Input new word here
+          </label>
+          <div class="wh-input-group">
+            <input
+              id="word-input"
+              class="wh-input"
+              type="text"
+              autocomplete="off"
+              data-i18n-placeholder="scopePlaceNewWord"
+              placeholder="Input new word here"
+              data-testid="word-input"
+            />
+            <button
+              class="wh-btn wh-btn--primary"
+              type="submit"
+              data-i18n-aria-label="btnAddWord"
+              aria-label="Add keyword"
+              data-testid="add-word-btn"
+            >
+              <span data-icon="plus" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p
+            id="word-error"
+            class="wh-alert wh-alert--error"
+            role="alert"
+            hidden
+            data-testid="word-error"
+          ></p>
+        </form>
+
+        <div class="wh-actions">
+          <button
+            id="clear-inactive-btn"
+            class="wh-btn wh-btn--secondary"
+            type="button"
+            data-i18n="scopeBtnClear"
+            data-testid="clear-inactive-btn"
+          >
+            Clear Inactive
+          </button>
+          <button
+            id="clear-all-btn"
+            class="wh-btn wh-btn--danger"
+            type="button"
+            data-i18n="scopeBtnClearAll"
+            data-testid="clear-all-btn"
+          >
+            Clear All
+          </button>
+        </div>
+      </section>
+
+      <section
+        id="panel-security"
+        role="tabpanel"
+        aria-labelledby="tab-security"
+        hidden
+        data-testid="panel-security"
+      >
+        <p class="wh-desc" data-i18n="securityDesc">
+          Protect your hidden keyword list with a password.
+        </p>
+        <form id="security-form" novalidate data-testid="security-form">
+          <label class="sr-only" for="security-password-input" data-i18n="scopePlaceNewpw">
+            Password here
+          </label>
+          <div class="wh-input-group">
+            <input
+              id="security-password-input"
+              class="wh-input"
+              type="password"
+              autocomplete="new-password"
+              data-i18n-placeholder="scopePlaceNewpw"
+              placeholder="Password here"
+              data-testid="security-password-input"
+            />
+            <button
+              id="security-toggle-visibility"
+              class="wh-icon-btn"
+              type="button"
+              data-i18n-aria-label="togglePasswordVisibility"
+              aria-label="Toggle password visibility"
+              data-testid="security-toggle-visibility"
+            >
+              <span data-icon="eye" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="wh-actions" style="margin-top: 10px">
+            <button
+              class="wh-btn wh-btn--primary"
+              type="submit"
+              data-i18n="btnSavePassword"
+              data-testid="save-password-btn"
+            >
+              Save Password
+            </button>
+            <button
+              id="remove-password-btn"
+              class="wh-btn wh-btn--secondary"
+              type="button"
+              hidden
+              data-i18n="btnRemovePassword"
+              data-testid="remove-password-btn"
+            >
+              Remove Password
+            </button>
+          </div>
+          <p
+            id="security-status"
+            class="wh-alert wh-alert--success"
+            role="status"
+            aria-live="polite"
+            hidden
+            data-testid="security-status"
+          ></p>
+        </form>
+      </section>
+
+      <section
+        id="panel-about"
+        role="tabpanel"
+        aria-labelledby="tab-about"
+        hidden
+        class="wh-about-card"
+        data-testid="panel-about"
+      >
+        <p class="wh-desc" data-i18n="aboutDesc">
+          Unofficial open-source privacy extension for WhatsApp Web. All data stays in your browser.
+        </p>
+        <a
+          id="about-repo-link"
+          class="wh-about-link"
+          href="https://github.com/rodvieirasilva/whatshide"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="aboutSourceLink"
+          data-testid="about-repo-link"
+        >
+          View source on GitHub
+        </a>
+      </section>
+    </main>
+
+    <footer class="wh-footer">
+      <a
+        id="version-link"
+        class="wh-version-link"
+        href="https://github.com/rodvieirasilva/whatshide"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-testid="version-link"
+      ></a>
+    </footer>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

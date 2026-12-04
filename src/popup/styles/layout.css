@@ -1,0 +1,125 @@
+.wh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--wh-border);
+  background: var(--wh-surface);
+}
+
+.wh-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--wh-text);
+}
+
+.wh-brand-logo {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.wh-brand-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.wh-brand-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.wh-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--wh-radius-pill);
+  background: var(--wh-primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  .wh-badge {
+    color: #072215;
+  }
+}
+
+.wh-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--wh-border);
+  background: var(--wh-bg);
+}
+
+.wh-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: var(--wh-radius-sm);
+  background: transparent;
+  color: var(--wh-text-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.wh-tab:hover {
+  background: var(--wh-surface);
+  color: var(--wh-text);
+}
+
+.wh-tab[aria-selected="true"] {
+  background: var(--wh-surface);
+  border-color: var(--wh-border);
+  color: var(--wh-primary);
+}
+
+.wh-tab svg {
+  width: 15px;
+  height: 15px;
+}
+
+.wh-main {
+  flex: 1;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.wh-footer {
+  padding: 10px 16px;
+  border-top: 1px solid var(--wh-border);
+  background: var(--wh-surface);
+  font-size: 11px;
+  color: var(--wh-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wh-version-link {
+  color: var(--wh-text-muted);
+  text-decoration: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.wh-version-link:hover {
+  color: var(--wh-primary);
+  text-decoration: underline;
+}

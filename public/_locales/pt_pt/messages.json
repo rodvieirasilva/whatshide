@@ -1,0 +1,114 @@
+{
+  "descriptionApp": {
+    "message": "Esta extensão NÃO está relacionada com WhatsApp Inc., oculta os chats privados do WhatsApp Web.",
+    "description": "Descrição do Aplicativo"
+  },
+  "defaultTitle": {
+    "message": "Clique para editar os chats privados",
+    "description": "Título para aparecer no hint"
+  },
+  "wordExample": {
+    "message": "familia",
+    "description": "Palavra de exemplo"
+  },
+  "scopeDesc": {
+    "message": "Use os controlos para esconder as conversas",
+    "description": "Texto de ajuda"
+  },
+  "scopeErrWrong": {
+    "message": "Palavra-passe inválida!",
+    "description": "Erro de palavra-passe inválida"
+  },
+  "scopeBtnClear": {
+    "message": "Limpar inativos",
+    "description": "Botão limpar inativos"
+  },
+  "scopeBtnClearAll": {
+    "message": "Limpar Todos",
+    "description": "Botão limpar todos"
+  },
+  "scopeBtnChangepw": {
+    "message": "Adicionar/Mudar Senha",
+    "description": "Botão mudar senha"
+  },
+  "scopePlaceNewWord": {
+    "message": "Digite uma nova palavra aqui",
+    "description": "Placeholder nova palavra"
+  },
+  "scopePlaceNewpw": {
+    "message": "Palavra-passe aqui",
+    "description": "Placeholder senha"
+  },
+  "tabKeywords": {
+    "message": "Palavras",
+    "description": "Aba de palavras"
+  },
+  "tabSecurity": {
+    "message": "Segurança",
+    "description": "Aba de segurança"
+  },
+  "tabAbout": {
+    "message": "Sobre",
+    "description": "Aba sobre"
+  },
+  "emptyState": {
+    "message": "Nenhuma palavra registada. Adicione uma palavra abaixo para ocultar conversas.",
+    "description": "Lista vazia"
+  },
+  "errShortWord": {
+    "message": "Digite pelo menos 2 caracteres.",
+    "description": "Erro palavra curta"
+  },
+  "errDuplicateWord": {
+    "message": "Esta palavra já está na lista.",
+    "description": "Erro palavra duplicada"
+  },
+  "btnAddWord": {
+    "message": "Adicionar palavra",
+    "description": "Botão adicionar palavra"
+  },
+  "btnDeleteWord": {
+    "message": "Remover palavra",
+    "description": "Botão remover palavra"
+  },
+  "btnUnlock": {
+    "message": "Desbloquear",
+    "description": "Botão desbloquear"
+  },
+  "btnSavePassword": {
+    "message": "Guardar Senha",
+    "description": "Botão salvar senha"
+  },
+  "btnRemovePassword": {
+    "message": "Remover Senha",
+    "description": "Botão remover senha"
+  },
+  "securityDesc": {
+    "message": "Proteja a sua lista de palavras ocultas com uma palavra-passe.",
+    "description": "Descrição da aba segurança"
+  },
+  "passwordSaved": {
+    "message": "Palavra-passe atualizada.",
+    "description": "Confirmação senha salva"
+  },
+  "passwordRemoved": {
+    "message": "Proteção por palavra-passe removida.",
+    "description": "Confirmação senha removida"
+  },
+  "loginTitle": {
+    "message": "WhatsHide está bloqueado",
+    "description": "Título tela de bloqueio"
+  },
+  "aboutDesc": {
+    "message": "Extensão open-source de privacidade para WhatsApp Web. Todos os dados ficam no seu navegador.",
+    "description": "Descrição da aba sobre"
+  },
+  "aboutSourceLink": {
+    "message": "Ver código no GitHub",
+    "description": "Link do GitHub"
+  },
+  "togglePasswordVisibility": {
+    "message": "Alternar visibilidade da palavra-passe",
+    "description": "Botão mostrar/ocultar senha"
+  }
+}
