@@ -1,6 +1,7 @@
 # WhatsHide
 
 [![CI](https://github.com/rodvieirasilva/whatshide/actions/workflows/ci.yml/badge.svg)](https://github.com/rodvieirasilva/whatshide/actions/workflows/ci.yml)
+[![Release](https://github.com/rodvieirasilva/whatshide/actions/workflows/release.yml/badge.svg)](https://github.com/rodvieirasilva/whatshide/actions/workflows/release.yml)
 
 **WhatsHide** is a lightweight, open-source Manifest V3 Chrome extension that hides private chats on WhatsApp Web using keyword filters and optional password protection — built with **Vite + TypeScript** and **zero runtime dependencies**.
 
@@ -8,36 +9,50 @@
 
 ## Features
 
-- **Instant Keyword Filtering**: Hide or show matching WhatsApp Web chats in real time using `MutationObserver` and `chrome.storage.onChanged` (accent- and case-insensitive).
-- **Modern Accessible UI**: Clean light/dark theme, keyboard-navigable menus (`Keywords`, `Security`, `About`), WCAG-verified with `axe-core`, and full i18n (`en`, `es`, `pt_BR`, `pt_pt`).
+- **Instant Keyword Filtering**: Hides or shows matching WhatsApp Web chats in real time using `MutationObserver` and `chrome.storage.onChanged` (accent- and case-insensitive, multi-word matching).
+- **Modern Accessible UI**: Clean light & dark theme honoring the original red incognito brand, keyboard-navigable menus (`Keywords`, `Security`, `About`), WCAG-verified with `@axe-core/playwright`, and full i18n (`en`, `es`, `pt_BR`, `pt_pt`).
 - **Optional Password Lock**: Protect your keyword list with a password that can be set, updated, or removed at any time.
-- **Privacy First**: All settings stay inside your browser's `chrome.storage.sync`. Zero trackers, zero external CSS/JS hosts.
-- **AI & Automation Friendly**: Semantic ARIA accessibility tree in the popup and non-invasive `data-whatshide-hidden` / `data-whatshide-hidden-count` attributes on WhatsApp Web. See [AGENTS.md](AGENTS.md).
+- **Privacy & Self-Contained Build**: All settings stay inside your browser's `chrome.storage.sync`. All JS, CSS, and SVG assets are bundled locally and minified; the only external network call is the remote WhatsApp Web chat selector (`api.jsonsilo.com`) with an offline fallback.
+- **Build Provenance**: Popup footer displays the version, git commit SHA, UTC build timestamp, and a direct link to the exact GitHub commit.
+- **AI & Automation Friendly**: Semantic ARIA accessibility tree in the popup and non-invasive `data-whatshide-hidden` / `data-whatshide-hidden-count` DOM attributes on WhatsApp Web.
 
-## Development (`mise`)
+## Quickstart & Local Development
 
-All tooling and tasks are managed through [mise.toml](mise.toml):
+Tooling and tasks are managed through [`mise.toml`](mise.toml):
 
 ```bash
 mise install
 mise run install
-mise run lint       # Biome (format + lint + a11y), TypeScript, Knip
-mise run test       # Unit + integration tests (>=80% coverage gate)
-mise run test:e2e   # Playwright Chrome Extension E2E + axe-core a11y
-mise run secrets    # Gitleaks git history & working tree scan
-mise run assets     # Auto-generate PNG icons & favicon from src/assets/logo.svg
-mise run prints     # Auto-generate Chrome Web Store screenshots & docs/demo.gif
-mise run package    # Minified production build -> dist/whatshide-<version>.zip
+mise run build      # Build minimized production extension into dist/
 ```
 
-## Automated Chrome Web Store Deployment
+To load the extension locally in Chrome:
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Click **Load unpacked** and select the `dist/` directory.
 
-Pushing a version tag (e.g. `v3.0.0`) triggers [release.yml](.github/workflows/release.yml), which:
+## Available `mise` Commands
 
-1. Runs all security, lint, coverage, and E2E gates.
-2. Builds the minimized production bundle (stripping all `data-testid` attributes) and packages `dist/whatshide-<version>.zip`.
-3. Publishes a GitHub Release with the `.zip` artifact.
-4. Automatically uploads and publishes to the Chrome Web Store via `scripts/deploy-cws.sh` when `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, and `CWS_REFRESH_TOKEN` are configured in GitHub Secrets.
+| Command | Description |
+| --- | --- |
+| `mise run dev` | Watch build for local development |
+| `mise run build` | Production minified build (strips `data-testid`) |
+| `mise run lint` | Biome (lint/format/a11y, zero warnings), `tsc --noEmit`, and `knip` |
+| `mise run format` | Auto-format and apply safe Biome fixes |
+| `mise run test` | Vitest unit + integration tests (`>= 80%` coverage enforced) |
+| `mise run test:e2e` | Playwright real Chrome extension E2E + `@axe-core/playwright` a11y checks |
+| `mise run secrets` | Gitleaks full git history + working tree secret scan |
+| `mise run assets` | Regenerate PNG icons (`16/32/48/128`) & `favicon.ico` from `src/assets/logo.svg` |
+| `mise run prints` | Regenerate Chrome Web Store screenshots (`docs/prints/*`) & `docs/demo.gif` |
+| `mise run media` | Run both `assets` and `prints` together |
+| `mise run package` | Build production bundle & create Chrome Web Store zip (`dist/whatshide-<version>.zip`) |
+| `mise run deploy` | Upload & publish packaged zip to the Chrome Web Store |
+| `mise run check` | Run all security, lint, test, E2E, and packaging gates |
+
+## Documentation
+
+- [RELEASE.md](RELEASE.md) — Step-by-step release process and Chrome Web Store OAuth / GitHub Actions setup.
+- [AGENTS.md](AGENTS.md) — Architecture constraints, storage schema, DOM/ARIA contract, and guide for AI agents.
+- [docs/implementation-plan.md](docs/implementation-plan.md) — v3.0 modernization plan.
 
 ## Disclaimer
 

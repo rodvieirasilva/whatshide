@@ -33,5 +33,8 @@ This file helps coding agents and browser-use AI agents understand, test, and in
 - `mise run secrets` — Gitleaks full git history + working tree scan.
 - `mise run assets` — Regenerate PNG icons & favicon from `src/assets/logo.svg`.
 - `mise run prints` — Regenerate Chrome Web Store screenshots & `docs/demo.gif`.
+- `mise run media` — Run both `assets` and `prints` locally (CI never auto-commits media).
 - `mise run package` — Build minimized release and create `dist/whatshide-<version>.zip`.
 - `mise run deploy` — Upload & publish packaged zip to the Chrome Web Store.
+
+For cutting releases and configuring Chrome Web Store secrets, see [RELEASE.md](RELEASE.md).

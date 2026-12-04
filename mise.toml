@@ -56,6 +56,10 @@ run = "./scripts/generate-assets.sh"
 description = "Generate Chrome Web Store screenshots and README demo GIF"
 run = "./scripts/generate-prints.sh"
 
+[tasks.media]
+description = "Regenerate all media assets (SVG icons, favicon, store screenshots, and demo GIF)"
+depends = ["assets", "prints"]
+
 [tasks.package]
 description = "Build production extension and create Chrome Web Store zip package"
 run = "./scripts/package.sh"
