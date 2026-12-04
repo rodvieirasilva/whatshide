@@ -84,7 +84,9 @@ try {
           .bubble { max-width: 380px; padding: 10px 14px; border-radius: 10px; font-size: 14px; line-height: 1.4; }
           .bubble.in { background: #202c33; align-self: flex-start; }
           .bubble.out { background: #005c4b; align-self: flex-start; margin-left: 40px; }
-          .status-pill { position: absolute; bottom: 20px; left: 24px; background: #202c33; border: 1px solid #2a3942; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; color: #00a884; font-weight: 600; }
+          .status-row { position: absolute; bottom: 20px; left: 24px; right: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+          .status-pill { background: #202c33; border: 1px solid #2a3942; padding: 7px 14px; border-radius: 999px; font-size: 12.5px; color: #00a884; font-weight: 600; }
+          .demo-disclaimer { background: rgba(32, 44, 51, 0.9); border: 1px solid #303f48; padding: 6px 12px; border-radius: 8px; font-size: 11.5px; color: #aebac1; }
           .popup-anchor { position: absolute; top: 8px; right: 16px; z-index: 10; }
           .popup-shot { width: 380px; height: 480px; border-radius: 12px; box-shadow: 0 20px 56px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.12); display: block; }
         </style>
@@ -105,7 +107,7 @@ try {
         </header>
         <div class="wa-viewport">
           <aside class="wa-sidebar">
-            <div class="wa-header"><span>Chats</span><span style="font-size:12px;color:#8696a0">WhatsApp Web</span></div>
+            <div class="wa-header"><span>Chats</span><span style="font-size:11px;color:#8696a0;text-transform:uppercase;letter-spacing:0.05em">Example Preview</span></div>
             <div class="wa-chat ${hiddenMode === 'family' || hiddenMode === 'all' ? 'hidden' : ''}"><div class="wa-avatar">FA</div><div><div class="wa-name">Family Group</div><div class="wa-msg">Dinner at 8pm tonight!</div></div></div>
             <div class="wa-chat"><div class="wa-avatar" style="background:#53bdeb">EN</div><div><div class="wa-name">Engineering Team</div><div class="wa-msg">Release v3.0.0 is ready</div></div></div>
             <div class="wa-chat ${hiddenMode === 'all' ? 'hidden' : ''}"><div class="wa-avatar" style="background:#f59e0b">PR</div><div><div class="wa-name">Private Notes</div><div class="wa-msg">Confidential project ideas</div></div></div>
@@ -121,7 +123,10 @@ try {
               <div class="bubble out">All tests and accessibility checks passed!</div>
               <div class="bubble in">Awesome, sharing my screen in the meeting now.</div>
             </div>
-            <div class="status-pill">${hiddenMode ? 'Private chats hidden by WhatsHide' : 'All chats visible'}</div>
+            <div class="status-row">
+              <div class="status-pill">${hiddenMode ? 'Private chats hidden by WhatsHide' : 'All chats visible'}</div>
+              <div class="demo-disclaimer">Simulated example preview — not real WhatsApp Web &middot; Unofficial extension</div>
+            </div>
           </section>
           <div class="popup-anchor">
             <img class="popup-shot" src="data:image/png;base64,${popupPng}" alt="WhatsHide popup" />
