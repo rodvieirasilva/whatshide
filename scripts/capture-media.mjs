@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
@@ -8,9 +8,12 @@ const CURRENT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(CURRENT_DIR, '..');
 const EXT_DIR = resolve(ROOT_DIR, 'dist-test');
 const PRINTS_DIR = resolve(ROOT_DIR, 'docs/prints');
+const RESOURCES_DIR = resolve(ROOT_DIR, 'resources');
 const FRAMES_DIR = resolve(ROOT_DIR, 'test-results/gif-frames');
+const LOGO_SVG = readFileSync(resolve(ROOT_DIR, 'src/assets/logo.svg'), 'utf8');
 
 mkdirSync(PRINTS_DIR, { recursive: true });
+mkdirSync(RESOURCES_DIR, { recursive: true });
 rmSync(FRAMES_DIR, { recursive: true, force: true });
 mkdirSync(FRAMES_DIR, { recursive: true });
 
@@ -91,6 +94,7 @@ try {
   await extPage.getByTestId('word-input').fill('Private');
   await extPage.getByTestId('add-word-btn').click();
   await extPage.waitForTimeout(200);
+  const activePopupPng = (await extPage.screenshot()).toString('base64');
   await renderShowcase('all');
   await stagePage.screenshot({ path: resolve(PRINTS_DIR, 'print2.png') });
   await stagePage.screenshot({ path: resolve(FRAMES_DIR, 'frame-02.png') });
@@ -110,9 +114,100 @@ try {
   await renderShowcase(null);
   await stagePage.screenshot({ path: resolve(FRAMES_DIR, 'frame-04.png') });
 
-  // Promo tile 440x280
+  // Small Chrome Web Store promo tile (440x280)
   await stagePage.setViewportSize({ width: 440, height: 280 });
+  await stagePage.setContent(`
+    <!doctype html>
+    <html lang="en">
+    <head><meta charset="utf-8" /><style>
+      body { margin: 0; width: 440px; height: 280px; background: linear-gradient(135deg, #171211 0%, #2a1814 100%); color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+      .logo { width: 88px; height: 88px; }
+      .logo svg { width: 100%; height: 100%; }
+      .wordmark { font-size: 34px; font-weight: 900; letter-spacing: 0.04em; margin: 0; }
+      .whats { color: #4ade80; }
+      .hide { color: #f26438; }
+      .tagline { margin: 0; font-size: 14px; color: #d6c8c3; max-width: 340px; }
+    </style></head>
+    <body>
+      <div class="logo">${LOGO_SVG}</div>
+      <h1 class="wordmark"><span class="whats">WHATS</span><span class="hide">HIDE</span></h1>
+      <p class="tagline">Hide private WhatsApp Web chats with keywords &amp; password lock</p>
+    </body>
+    </html>
+  `);
   await stagePage.screenshot({ path: resolve(PRINTS_DIR, 'promo.png') });
+
+  // Marquee Chrome Web Store promo tile (1400x560)
+  await stagePage.setViewportSize({ width: 1400, height: 560 });
+  await stagePage.setContent(`
+    <!doctype html>
+    <html lang="en">
+    <head><meta charset="utf-8" /><style>
+      body { margin: 0; width: 1400px; height: 560px; background: linear-gradient(135deg, #14100f 0%, #2b1712 60%, #1b281c 100%); color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: space-between; padding: 0 90px; box-sizing: border-box; }
+      .left { display: flex; flex-direction: column; gap: 18px; max-width: 680px; }
+      .brand { display: flex; align-items: center; gap: 20px; }
+      .logo { width: 92px; height: 92px; flex-shrink: 0; }
+      .logo svg { width: 100%; height: 100%; }
+      .wordmark { font-size: 58px; font-weight: 900; letter-spacing: 0.03em; margin: 0; }
+      .whats { color: #4ade80; }
+      .hide { color: #f26438; }
+      .subtitle { font-size: 24px; color: #e2d5d0; margin: 0; line-height: 1.4; }
+      .pills { display: flex; gap: 12px; margin-top: 6px; }
+      .pill { padding: 8px 16px; border-radius: 999px; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); font-size: 14px; font-weight: 600; color: #f5efed; }
+      .popup-shot { width: 350px; border-radius: 14px; box-shadow: 0 28px 70px rgba(0,0,0,0.6); }
+    </style></head>
+    <body>
+      <div class="left">
+        <div class="brand">
+          <div class="logo">${LOGO_SVG}</div>
+          <h1 class="wordmark"><span class="whats">WHATS</span><span class="hide">HIDE</span></h1>
+        </div>
+        <p class="subtitle">Keep private WhatsApp Web conversations hidden with instant keyword filters and password protection.</p>
+        <div class="pills">
+          <span class="pill">Zero Tracking</span>
+          <span class="pill">Instant Toggle</span>
+          <span class="pill">Password Lock</span>
+          <span class="pill">Open Source</span>
+        </div>
+      </div>
+      <img class="popup-shot" src="data:image/png;base64,${activePopupPng}" alt="WhatsHide popup" />
+    </body>
+    </html>
+  `);
+  await stagePage.screenshot({ path: resolve(RESOURCES_DIR, 'marquee.png') });
+
+  // Horizontal brand wordmark banner (449x65, matching legacy brand.png dimensions)
+  await stagePage.setViewportSize({ width: 449, height: 65 });
+  await stagePage.setContent(`
+    <!doctype html>
+    <html lang="en">
+    <head><meta charset="utf-8" /><style>
+      body { margin: 0; width: 449px; height: 65px; background: transparent; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; display: flex; align-items: center; justify-content: center; gap: 12px; }
+      .logo { width: 52px; height: 52px; }
+      .logo svg { width: 100%; height: 100%; }
+      .wordmark { font-size: 38px; font-weight: 900; letter-spacing: 0.04em; margin: 0; line-height: 1; }
+      .whats { color: #1d880a; }
+      .hide { color: #df3b09; }
+    </style></head>
+    <body>
+      <div class="logo">${LOGO_SVG}</div>
+      <h1 class="wordmark"><span class="whats">WHATS</span><span class="hide">HIDE</span></h1>
+    </body>
+    </html>
+  `);
+  await stagePage.screenshot({
+    path: resolve(RESOURCES_DIR, 'brand.png'),
+    omitBackground: true,
+  });
+
+  // Sync store prints & 128px icon into resources/
+  for (const file of ['print1.png', 'print2.png', 'print3.png', 'promo.png']) {
+    copyFileSync(resolve(PRINTS_DIR, file), resolve(RESOURCES_DIR, file));
+  }
+  copyFileSync(
+    resolve(ROOT_DIR, 'public/images/icon-128.png'),
+    resolve(RESOURCES_DIR, 'icon-128.png'),
+  );
 
   // Build optimized animated GIF with ffmpeg
   execFileSync(

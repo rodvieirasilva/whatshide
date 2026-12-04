@@ -8,5 +8,6 @@ description = "Ignore generated test fixtures and lockfiles"
 paths = [
   '''package-lock\.json$''',
   '''docs/prints/.*\.png$''',
+  '''resources/.*\.png$''',
   '''docs/demo\.gif$''',
 ]

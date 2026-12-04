@@ -13,6 +13,7 @@
       "node_modules",
       "public/_locales",
       "docs",
+      "resources",
       "scripts/angular.min.js",
       "scripts/jquery-3.1.0.min.js",
       "css/bootstrap.min.css",
