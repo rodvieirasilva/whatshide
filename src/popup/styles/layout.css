@@ -30,8 +30,16 @@
 .wh-brand-title {
   margin: 0;
   font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.wh-brand-whats {
+  color: var(--wh-brand-green);
+}
+
+.wh-brand-hide {
+  color: var(--wh-brand-red);
 }
 
 .wh-badge {
