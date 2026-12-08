@@ -55,4 +55,52 @@ describe('content filter integration', () => {
   it('handles invalid CSS selectors gracefully without throwing', () => {
     expect(applyChatFilter(document, '[[[invalid', ['familia'])).toBe(0);
   });
+
+  it('prevents flicker when host page overwrites inline style or clears text transiently', async () => {
+    installChromeMock({
+      words: [{ value: 'familia', active: true }],
+    });
+
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ whatsapp_all_chat_selector: '.chat-row' }),
+    });
+
+    const controller = await startContentFilter(document, fetchMock as unknown as typeof fetch);
+    const hiddenRow = document.querySelectorAll<HTMLElement>('.chat-row')[0];
+    expect(hiddenRow).toBeDefined();
+    if (!hiddenRow) {
+      throw new Error('Expected chat row');
+    }
+
+    // 1. Host page (React virtualizer) overwrites inline style, wiping out display: none
+    hiddenRow.setAttribute('style', 'height: 72px; transform: translateY(72px);');
+
+    // Immediately (even before MutationObserver microtask runs), CSS rule keeps it hidden (zero flicker)
+    expect(getComputedStyle(hiddenRow).display).toBe('none');
+    expect(hiddenRow.getAttribute('data-whatshide-hidden')).toBe('true');
+
+    // After MutationObserver runs, inline display: none is also restored
+    await vi.waitFor(() => {
+      expect(hiddenRow.style.display).toBe('none');
+    });
+    expect(getComputedStyle(hiddenRow).display).toBe('none');
+
+    // 2. Host page transiently clears textContent during re-render -> stays hidden
+    hiddenRow.textContent = '   ';
+    await new Promise((r) => setTimeout(r, 20));
+    expect(hiddenRow.getAttribute('data-whatshide-hidden')).toBe('true');
+    expect(getComputedStyle(hiddenRow).display).toBe('none');
+    expect(document.documentElement.getAttribute('data-whatshide-hidden-count')).toBe('1');
+
+    // 3. Virtualizer recycles the row for a non-matching chat -> unhides cleanly
+    hiddenRow.textContent = 'Outro Grupo';
+    await vi.waitFor(() => {
+      expect(hiddenRow.getAttribute('data-whatshide-hidden')).toBeNull();
+    });
+    expect(hiddenRow.style.display).toBe('');
+    expect(document.documentElement.getAttribute('data-whatshide-hidden-count')).toBe('0');
+
+    controller.stop();
+  });
 });

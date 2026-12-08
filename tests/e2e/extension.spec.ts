@@ -7,6 +7,11 @@ import { chromium, expect, test } from '@playwright/test';
 const CURRENT_DIR = dirname(fileURLToPath(import.meta.url));
 const TEST_EXT_DIR = resolve(CURRENT_DIR, '../../dist-test');
 const PROD_EXT_DIR = resolve(CURRENT_DIR, '../../dist');
+const PKG_VERSION = (
+  JSON.parse(readFileSync(resolve(CURRENT_DIR, '../../package.json'), 'utf8')) as {
+    version: string;
+  }
+).version;
 
 function collectTextFiles(dir: string): string[] {
   const results: string[] = [];
@@ -47,7 +52,7 @@ test.describe('WhatsHide Chrome Extension E2E & Accessibility', () => {
 
       // Check version footer has commit & timestamp link
       const versionLink = page.getByTestId('version-link');
-      await expect(versionLink).toContainText('v3.0.0');
+      await expect(versionLink).toContainText(`v${PKG_VERSION}`);
       await expect(versionLink).toHaveAttribute('href', /github\.com\/rodvieirasilva\/whatshide/);
 
       // Accessibility scan on Keywords tab

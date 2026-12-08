@@ -2,9 +2,27 @@ import { matchesAnyKeyword } from '../shared/matcher';
 import { getActiveKeywords, getStoredWords, onWordsChanged } from '../shared/storage';
 import { getChatSelector } from './selector';
 
+const HIDE_STYLE_ID = 'whatshide-hide-style';
+const HIDE_ATTR = 'data-whatshide-hidden';
+const HIDE_STYLE_CSS = `[${HIDE_ATTR}="true"]{display:none !important;}`;
+
 interface FilterController {
   refresh: () => void;
   stop: () => void;
+}
+
+function ensureHideStyle(doc: Document): void {
+  if (doc.getElementById(HIDE_STYLE_ID)) {
+    return;
+  }
+  const target = doc.head ?? doc.documentElement;
+  if (!target) {
+    return;
+  }
+  const style = doc.createElement('style');
+  style.id = HIDE_STYLE_ID;
+  style.textContent = HIDE_STYLE_CSS;
+  target.append(style);
 }
 
 export function applyChatFilter(
@@ -22,25 +40,47 @@ export function applyChatFilter(
   }
 
   for (const el of nodes) {
-    const text = el.textContent ?? '';
-    const shouldHide = text.length > 0 && matchesAnyKeyword(text, activeKeywords);
+    const text = (el.textContent ?? '').trim();
+    const isMarkedHidden = el.getAttribute(HIDE_ATTR) === 'true';
+
+    if (text.length === 0) {
+      // Preserve existing hidden state during transient empty DOM updates.
+      if (isMarkedHidden) {
+        hiddenCount += 1;
+      }
+      continue;
+    }
+
+    const shouldHide = matchesAnyKeyword(text, activeKeywords);
 
     if (shouldHide) {
-      el.style.display = 'none';
-      el.setAttribute('data-whatshide-hidden', 'true');
-      el.setAttribute('aria-hidden', 'true');
+      if (el.style.display !== 'none') {
+        el.style.display = 'none';
+      }
+      if (!isMarkedHidden) {
+        el.setAttribute(HIDE_ATTR, 'true');
+      }
+      if (el.getAttribute('aria-hidden') !== 'true') {
+        el.setAttribute('aria-hidden', 'true');
+      }
       hiddenCount += 1;
-    } else if (el.getAttribute('data-whatshide-hidden') === 'true') {
+    } else if (isMarkedHidden) {
       el.style.removeProperty('display');
-      el.removeAttribute('data-whatshide-hidden');
+      el.removeAttribute(HIDE_ATTR);
       el.removeAttribute('aria-hidden');
     }
   }
 
   const docEl = (root as Partial<Document>).documentElement;
   if (docEl) {
-    docEl.setAttribute('data-whatshide-hidden-count', String(hiddenCount));
-    docEl.setAttribute('data-whatshide-active-keywords', String(activeKeywords.length));
+    const nextHidden = String(hiddenCount);
+    const nextKeywords = String(activeKeywords.length);
+    if (docEl.getAttribute('data-whatshide-hidden-count') !== nextHidden) {
+      docEl.setAttribute('data-whatshide-hidden-count', nextHidden);
+    }
+    if (docEl.getAttribute('data-whatshide-active-keywords') !== nextKeywords) {
+      docEl.setAttribute('data-whatshide-active-keywords', nextKeywords);
+    }
   }
 
   return hiddenCount;
@@ -53,10 +93,24 @@ export async function startContentFilter(
   const selector = await getChatSelector(fetchImpl);
   let activeKeywords = getActiveKeywords(await getStoredWords());
   let scheduled = false;
+  let isApplying = false;
+
+  const observer = new MutationObserver(() => {
+    if (!isApplying) {
+      scheduleRefresh();
+    }
+  });
 
   const refresh = (): void => {
     scheduled = false;
-    applyChatFilter(doc, selector, activeKeywords);
+    isApplying = true;
+    try {
+      ensureHideStyle(doc);
+      applyChatFilter(doc, selector, activeKeywords);
+    } finally {
+      observer.takeRecords();
+      isApplying = false;
+    }
   };
 
   const scheduleRefresh = (): void => {
@@ -72,15 +126,14 @@ export async function startContentFilter(
     refresh();
   });
 
-  const observer = new MutationObserver(() => {
-    scheduleRefresh();
-  });
-
-  if (doc.body) {
-    observer.observe(doc.body, {
+  const observeTarget = doc.body ?? doc.documentElement;
+  if (observeTarget) {
+    observer.observe(observeTarget, {
       childList: true,
       subtree: true,
       characterData: true,
+      attributes: true,
+      attributeFilter: ['style', HIDE_ATTR],
     });
   }
 
@@ -91,6 +144,7 @@ export async function startContentFilter(
     stop: () => {
       observer.disconnect();
       unsubscribeStorage();
+      doc.getElementById(HIDE_STYLE_ID)?.remove();
     },
   };
 }
