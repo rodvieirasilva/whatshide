@@ -39,10 +39,14 @@ jobs:
           generate_release_notes: true
           files: dist/whatshide-*.zip
       - name: Deploy to Chrome Web Store
-        if: ${{ secrets.CWS_EXTENSION_ID != '' && secrets.CWS_REFRESH_TOKEN != '' }}
         env:
           CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
           CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
           CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
-        run: ./scripts/deploy-cws.sh
+        run: |
+          if [[ -n "$CWS_EXTENSION_ID" && -n "$CWS_CLIENT_ID" && -n "$CWS_CLIENT_SECRET" && -n "$CWS_REFRESH_TOKEN" ]]; then
+            ./scripts/deploy-cws.sh
+          else
+            echo "::notice::Skipping Chrome Web Store deploy: CWS_* secrets are not all configured."
+          fi
