@@ -9,4 +9,3 @@ playwright-report/
 .env.*
 !.env.example
 .DS_Store
-resources(do not compile this)/
