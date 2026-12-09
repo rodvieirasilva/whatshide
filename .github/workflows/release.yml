@@ -32,11 +32,14 @@ jobs:
       - run: npm run test:coverage
       - name: Package Chrome Web Store zip
         run: ./scripts/package.sh
+      - name: Generate Release Notes
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: ./scripts/generate-release-notes.sh "${GITHUB_REF_NAME}" dist/release-notes.md
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          generate_release_notes: true
+          body_path: dist/release-notes.md
           files: dist/whatshide-*.zip
       - name: Deploy to Chrome Web Store
         env:
