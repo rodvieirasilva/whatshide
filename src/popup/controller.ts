@@ -39,7 +39,7 @@ export async function initPopup(doc: Document = document): Promise<void> {
 
   const buildInfo = getBuildInfo();
   const versionLink = byId<HTMLAnchorElement>(doc, 'version-link');
-  versionLink.href = buildInfo.commitUrl;
+  versionLink.href = buildInfo.releaseUrl;
   versionLink.textContent = formatBuildLabel(buildInfo);
 
   const aboutRepoLink = byId<HTMLAnchorElement>(doc, 'about-repo-link');

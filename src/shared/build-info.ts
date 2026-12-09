@@ -7,6 +7,8 @@ export function getBuildInfo(): BuildInfo {
       ? `${repoUrl}/commit/${__GIT_COMMIT_FULL__}`
       : repoUrl;
 
+  const releaseUrl = `${repoUrl}/releases/tag/v${__APP_VERSION__}`;
+
   return {
     version: __APP_VERSION__,
     commitShort: __GIT_COMMIT_SHORT__,
@@ -14,6 +16,7 @@ export function getBuildInfo(): BuildInfo {
     timestamp: __BUILD_TIMESTAMP__,
     repoUrl,
     commitUrl,
+    releaseUrl,
   };
 }
 

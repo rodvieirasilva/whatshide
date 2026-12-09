@@ -17,4 +17,5 @@ export interface BuildInfo {
   timestamp: string;
   repoUrl: string;
   commitUrl: string;
+  releaseUrl: string;
 }

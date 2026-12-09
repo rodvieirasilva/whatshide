@@ -50,10 +50,13 @@ test.describe('WhatsHide Chrome Extension E2E & Accessibility', () => {
 
       await page.goto(`chrome-extension://${extensionId}/popup.html`);
 
-      // Check version footer has commit & timestamp link
+      // Check version footer has release link with commit & timestamp
       const versionLink = page.getByTestId('version-link');
       await expect(versionLink).toContainText(`v${PKG_VERSION}`);
-      await expect(versionLink).toHaveAttribute('href', /github\.com\/rodvieirasilva\/whatshide/);
+      await expect(versionLink).toHaveAttribute(
+        'href',
+        `https://github.com/rodvieirasilva/whatshide/releases/tag/v${PKG_VERSION}`,
+      );
 
       // Accessibility scan on Keywords tab
       const keywordsAxe = await new AxeBuilder({ page }).analyze();
