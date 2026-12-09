@@ -34,6 +34,9 @@ HOW TO USE
 OPEN SOURCE & SUPPORT
 Source code and issue tracker: https://github.com/rodvieirasilva/whatshide
 
+FEATURED IN
+• TechTudo: https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml
+
 DISCLAIMER
 WhatsHide is an independent, unofficial open-source extension and is NOT affiliated with, endorsed by, sponsored by, or associated in any way with WhatsApp LLC or Meta Platforms, Inc. "WhatsApp" is a registered trademark of WhatsApp LLC.
 

@@ -34,6 +34,9 @@ COMO USAR
 CÓDIGO ABERTO E SUPORTE
 Código-fonte e suporte: https://github.com/rodvieirasilva/whatshide
 
+NA MÍDIA
+• Destaque no TechTudo: https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml
+
 AVISO LEGAL (DISCLAIMER)
 O WhatsHide é uma extensão independente, não oficial e de código aberto. Esta extensão NÃO é afiliada, endossada, patrocinada nem relacionada de nenhuma forma à WhatsApp LLC ou à Meta Platforms, Inc. "WhatsApp" é uma marca registrada da WhatsApp LLC.
 

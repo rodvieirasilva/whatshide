@@ -57,6 +57,10 @@ To load the extension locally in Chrome:
 | `mise run deploy` | Upload & publish packaged zip to the Chrome Web Store |
 | `mise run check` | Run all security, lint, test, E2E, and packaging gates |
 
+## Press
+
+- **TechTudo** (Portuguese): [WhatsHide some temporariamente com conversas do WhatsApp Web](https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml)
+
 ## Documentation
 
 - [RELEASE.md](RELEASE.md) — Step-by-step release process and Chrome Web Store OAuth / GitHub Actions setup.

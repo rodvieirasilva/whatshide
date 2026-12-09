@@ -114,6 +114,9 @@ HOW TO USE
 OPEN SOURCE & SUPPORT
 Source code and issue tracker: https://github.com/rodvieirasilva/whatshide
 
+FEATURED IN
+• TechTudo: https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml
+
 DISCLAIMER
 WhatsHide is an independent, unofficial open-source extension and is NOT affiliated with, endorsed by, sponsored by, or associated in any way with WhatsApp LLC or Meta Platforms, Inc. "WhatsApp" is a registered trademark of WhatsApp LLC.`,
   },
@@ -141,6 +144,9 @@ COMO USAR
 
 CÓDIGO ABERTO E SUPORTE
 Código-fonte e suporte: https://github.com/rodvieirasilva/whatshide
+
+NA MÍDIA
+• Destaque no TechTudo: https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml
 
 AVISO LEGAL (DISCLAIMER)
 O WhatsHide é uma extensão independente, não oficial e de código aberto. Esta extensão NÃO é afiliada, endossada, patrocinada nem relacionada de nenhuma forma à WhatsApp LLC ou à Meta Platforms, Inc. "WhatsApp" é uma marca registrada da WhatsApp LLC.`,
@@ -170,6 +176,9 @@ COMO UTILIZAR
 CÓDIGO ABERTO E SUPORTE
 Código-fonte e suporte: https://github.com/rodvieirasilva/whatshide
 
+NA IMPRENSA
+• Destaque no TechTudo: https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml
+
 AVISO LEGAL (DISCLAIMER)
 O WhatsHide é uma extensão independente, não oficial e de código aberto. Esta extensão NÃO é afiliada, apoiada, patrocinada nem associada de qualquer forma à WhatsApp LLC ou à Meta Platforms, Inc. "WhatsApp" é uma marca registada da WhatsApp LLC.`,
   },
@@ -197,6 +206,9 @@ CÓMO USARLO
 
 CÓDIGO ABIERTO Y SOPORTE
 Código fuente y soporte: https://github.com/rodvieirasilva/whatshide
+
+EN LA PRENSA
+• Destacado en TechTudo: https://www.techtudo.com.br/dicas-e-tutoriais/2017/05/whatshide-some-temporariamente-com-conversas-do-whatsapp-web.ghtml
 
 AVISO LEGAL (DISCLAIMER)
 WhatsHide es una extensión independiente, no oficial y de código abierto. Esta extensión NO está afiliada, respaldada, patrocinada ni relacionada de ninguna manera con WhatsApp LLC ni con Meta Platforms, Inc. "WhatsApp" es una marca registrada de WhatsApp LLC.`,
