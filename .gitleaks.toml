@@ -10,4 +10,5 @@ paths = [
   '''docs/prints/.*\.png$''',
   '''resources/.*\.png$''',
   '''docs/demo\.gif$''',
+  '''docs/Store Listing_files/.*''',
 ]
