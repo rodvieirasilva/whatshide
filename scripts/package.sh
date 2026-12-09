@@ -36,8 +36,15 @@ with zipfile.ZipFile('dist/${ZIP_NAME}', 'w', zipfile.ZIP_DEFLATED) as zf:
 fi
 
 if command -v gitleaks >/dev/null 2>&1; then
-  echo "Scanning packaged zip with Gitleaks..."
-  gitleaks dir --no-banner --max-archive-depth 2 "$ZIP_PATH"
+  echo "Scanning packaged zip contents with Gitleaks..."
+  TMP_SCAN_DIR="$(mktemp -d)"
+  trap 'rm -rf "$TMP_SCAN_DIR"' EXIT
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -q "$ZIP_PATH" -d "$TMP_SCAN_DIR"
+  else
+    python3 -c "import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$ZIP_PATH" "$TMP_SCAN_DIR"
+  fi
+  gitleaks dir --no-banner "$TMP_SCAN_DIR"
 elif [[ "${CI:-}" == "true" ]]; then
   echo "Error: gitleaks is required in CI to scan ${ZIP_PATH}" >&2
   exit 1
