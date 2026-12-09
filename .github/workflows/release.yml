@@ -23,8 +23,10 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install media & packaging tools
-        run: sudo apt-get update && sudo apt-get install -y librsvg2-bin imagemagick zip
+      - name: Install media, packaging & gitleaks tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin imagemagick zip
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz" | sudo tar -xz -C /usr/local/bin gitleaks
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck

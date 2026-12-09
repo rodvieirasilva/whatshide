@@ -1,6 +1,6 @@
 {
   "name": "whatshide",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "Chrome extension to hide private chats on WhatsApp Web with keyword filters and optional password protection.",
   "type": "module",
   "private": true,

@@ -49,7 +49,7 @@ The [release.yml](.github/workflows/release.yml) workflow automatically uploads 
    ```bash
    mise run media
    ```
-   This runs `mise run assets` (generates `public/images/icon-*.png` and `public/favicon.ico` from `src/assets/logo.svg`) and `mise run prints` (updates `docs/prints/*.png` and `docs/demo.gif`).
+   This runs `mise run assets` (generates `public/images/icon-*.png` and `public/favicon.ico` from `src/assets/logo.svg`) and `mise run prints` (updates `docs/prints/*.png`, `docs/demo.gif`, and the organized Chrome Web Store listing pack in `resources/` — global assets, localized screenshots, and copy-paste `.txt` files for `en`, `pt-BR`, `pt-PT`, and `es`).
 
 3. **Run the full verification gate**:
    ```bash
@@ -60,7 +60,7 @@ The [release.yml](.github/workflows/release.yml) workflow automatically uploads 
    - `biome` (format, lint, and a11y with zero warnings), `tsc --noEmit`, and `knip` (no unused code)
    - Vitest unit + integration tests with `>= 80%` coverage
    - Playwright E2E + `@axe-core/playwright` accessibility tests
-   - Production build & Chrome Web Store package (`dist/whatshide-X.Y.Z.zip`) with zero `data-testid` attributes
+   - Production build & Chrome Web Store package (`dist/whatshide-X.Y.Z.zip`) with zero `data-testid` attributes and a final Gitleaks scan inside the packaged `.zip` archive
 
 4. **Commit, tag, and push**:
    ```bash
@@ -75,8 +75,9 @@ The [release.yml](.github/workflows/release.yml) workflow automatically uploads 
    Pushing the `vX.Y.Z` tag triggers [release.yml](.github/workflows/release.yml), which:
    - Re-runs security, lint, typecheck, unused-code, and coverage checks.
    - Builds and zips `dist/whatshide-X.Y.Z.zip`.
-   - Creates a GitHub Release with auto-generated release notes and attaches the `.zip`.
-   - Automatically uploads and publishes to the Chrome Web Store via `scripts/deploy-cws.sh` (when `CWS_*` secrets are configured).
+   - Creates a GitHub Release with categorized commit release notes (via `scripts/generate-release-notes.sh`) and attaches the `.zip`.
+   - Automatically uploads and publishes the `.zip` package to the Chrome Web Store API v2 via `scripts/deploy-cws.sh` (when `CWS_*` secrets are configured).
+   - *(Note: The Chrome Web Store API only uploads the extension package. If store listing screenshots, promo tiles, or descriptions changed, upload the updated files from `resources/` in the Developer Dashboard → **Store listing**.)*
 
 ## 4. Manual Local Package / Deploy (Fallback)
 

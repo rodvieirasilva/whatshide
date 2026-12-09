@@ -1,6 +1,6 @@
 ================================================================================
 WHATSHIDE — CHROME WEB STORE LISTING (Portuguese (Portugal) – pt-PT)
-Version: 3.0.1
+Version: 3.0.2
 ================================================================================
 
 TITLE FROM PACKAGE (auto-loaded from public/_locales/pt_pt/messages.json -> appName)

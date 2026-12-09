@@ -35,4 +35,12 @@ with zipfile.ZipFile('dist/${ZIP_NAME}', 'w', zipfile.ZIP_DEFLATED) as zf:
   "
 fi
 
+if command -v gitleaks >/dev/null 2>&1; then
+  echo "Scanning packaged zip with Gitleaks..."
+  gitleaks dir --no-banner --max-archive-depth 2 "$ZIP_PATH"
+elif [[ "${CI:-}" == "true" ]]; then
+  echo "Error: gitleaks is required in CI to scan ${ZIP_PATH}" >&2
+  exit 1
+fi
+
 echo "Created Chrome Web Store package: dist/${ZIP_NAME}"

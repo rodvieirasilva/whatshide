@@ -1,6 +1,6 @@
 ================================================================================
 WHATSHIDE — CHROME WEB STORE LISTING (English – en (default))
-Version: 3.0.1
+Version: 3.0.2
 ================================================================================
 
 TITLE FROM PACKAGE (auto-loaded from public/_locales/en/messages.json -> appName)
