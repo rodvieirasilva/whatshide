@@ -41,12 +41,11 @@ jobs:
       - name: Deploy to Chrome Web Store
         env:
           CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
-          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
-          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
-          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_SERVICE_ACCOUNT_JSON: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
         run: |
-          if [[ -n "$CWS_EXTENSION_ID" && -n "$CWS_CLIENT_ID" && -n "$CWS_CLIENT_SECRET" && -n "$CWS_REFRESH_TOKEN" ]]; then
+          if [[ -n "$CWS_EXTENSION_ID" && -n "$CWS_PUBLISHER_ID" && -n "$CWS_SERVICE_ACCOUNT_JSON" ]]; then
             ./scripts/deploy-cws.sh
           else
-            echo "::notice::Skipping Chrome Web Store deploy: CWS_* secrets are not all configured."
+            echo "::notice::Skipping Chrome Web Store deploy: CWS_EXTENSION_ID / CWS_PUBLISHER_ID / CWS_SERVICE_ACCOUNT_JSON secrets are not all configured."
           fi

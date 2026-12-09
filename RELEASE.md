@@ -8,25 +8,30 @@ This document describes how to cut a new **WhatsHide** release and publish it to
 - Local media tools for icon/GIF updates: `rsvg-convert`, `magick` (ImageMagick), and `ffmpeg`
 - GitHub CLI (`gh`) authenticated with push access to `rodvieirasilva/whatshide`
 
-## 2. One-Time Chrome Web Store CI Setup (`gcloud` + `gh`)
+## 2. One-Time Chrome Web Store CI Setup (API v2 + Service Account)
 
-The [release.yml](.github/workflows/release.yml) workflow automatically uploads and publishes packaged releases to the Chrome Web Store when these four repository secrets are set:
+The [release.yml](.github/workflows/release.yml) workflow automatically uploads and publishes packaged releases to the Chrome Web Store API v2 when these three repository secrets are set:
 
 | Secret | Description |
 | --- | --- |
 | `CWS_EXTENSION_ID` | 32-character Chrome Web Store item ID |
-| `CWS_CLIENT_ID` | Google Cloud OAuth 2.0 Client ID |
-| `CWS_CLIENT_SECRET` | Google Cloud OAuth 2.0 Client Secret |
-| `CWS_REFRESH_TOKEN` | OAuth 2.0 Refresh Token with `https://www.googleapis.com/auth/chromewebstore` scope |
+| `CWS_PUBLISHER_ID` | Chrome Web Store Publisher ID (found in Developer Dashboard → **Account**) |
+| `CWS_SERVICE_ACCOUNT_JSON` | Google Cloud Service Account JSON key |
 
-### Generating OAuth Credentials
+### Creating the Service Account via `gcloud`
 
-1. Enable the Chrome Web Store API in your Google Cloud project:
+1. Enable the Chrome Web Store API and create a Service Account in your Google Cloud project:
    ```bash
-   gcloud services enable chromewebstore.googleapis.com
+   gcloud services enable chromewebstore.googleapis.com --project=rowcode
+   gcloud iam service-accounts create whatshide-cws \
+     --display-name="WhatsHide Chrome Web Store Publisher" \
+     --project=rowcode
+   gcloud iam service-accounts keys create /tmp/whatshide-cws-key.json \
+     --iam-account="whatshide-cws@rowcode.iam.gserviceaccount.com" \
+     --project=rowcode
    ```
-2. Create an OAuth 2.0 Client ID (Desktop or Web application) in the Google Cloud Console under **APIs & Services -> Credentials**.
-3. Obtain a refresh token for the `https://www.googleapis.com/auth/chromewebstore` scope, place the four values in a local `.env` file (copied from `.env.example`, never committed), and sync them to GitHub Actions Secrets:
+2. In the [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/), open **Account** → copy your **Publisher ID** and grant API access to `whatshide-cws@rowcode.iam.gserviceaccount.com`.
+3. Put the values in a local `.env` file (copied from `.env.example`, never committed) and sync them to GitHub Actions Secrets:
    ```bash
    mise run secrets:sync
    # Or pass a custom env file path:

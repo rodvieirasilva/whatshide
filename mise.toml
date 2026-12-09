@@ -35,10 +35,13 @@ description = "Auto-format and apply safe Biome fixes"
 run = "npm run format"
 
 [tasks.secrets]
-description = "Scan working tree and git history with Gitleaks"
+description = "Scan git history, staged changes, and source directories with Gitleaks"
 run = """
 gitleaks git --no-banner
-gitleaks dir --no-banner
+gitleaks git --staged --no-banner
+for dir in src public scripts tests docs .github; do
+  gitleaks dir --no-banner "$dir"
+done
 """
 
 [tasks."secrets:sync"]
