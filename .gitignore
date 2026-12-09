@@ -9,3 +9,5 @@ playwright-report/
 .env.*
 !.env.example
 .DS_Store
+docs/Store Listing.html
+docs/Store Listing_files/

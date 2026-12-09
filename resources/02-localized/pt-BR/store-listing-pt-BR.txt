@@ -1,0 +1,44 @@
+================================================================================
+WHATSHIDE — CHROME WEB STORE LISTING (Portuguese (Brazil) – pt-BR)
+Version: 3.0.1
+================================================================================
+
+TITLE FROM PACKAGE (auto-loaded from public/_locales/pt_BR/messages.json -> appName)
+--------------------------------------------------------------------------------
+WhatsHide — Filtro de Privacidade para WhatsApp Web (51 chars)
+
+SUMMARY FROM PACKAGE (auto-loaded from public/_locales/pt_BR/messages.json -> descriptionApp)
+--------------------------------------------------------------------------------
+Oculte conversas privadas no WhatsApp Web com palavras-chave e senha opcional. Extensão não oficial, sem vínculo com o WhatsApp. (128/132 chars)
+
+DESCRIPTION (Copy & paste into the Chrome Web Store "Description" field)
+--------------------------------------------------------------------------------
+Mantenha suas conversas privadas do WhatsApp Web fora de vista durante reuniões, compartilhamento de tela ou em ambientes compartilhados.
+
+O WhatsHide oculta automaticamente, em tempo real, as conversas do WhatsApp Web que contêm as palavras-chave definidas por você — e permite exibi-las novamente com apenas um clique.
+
+PRINCIPAIS RECURSOS
+• Filtro Instantâneo por Palavras-chave: Oculte ou exiba conversas no WhatsApp Web em tempo real, sem precisar recarregar a página. Reconhece palavras com ou sem acentos, maiúsculas/minúsculas e termos compostos.
+• Controle com Um Clique: Ative ou desative cada palavra-chave individualmente, limpe itens inativos ou redefina sua lista a qualquer momento.
+• Proteção Opcional por Senha: Bloqueie o painel do WhatsHide com uma senha para que outras pessoas no mesmo navegador não vejam nem alterem suas palavras ocultas.
+• Interface Moderna e Acessível: Suporte automático a tema claro e escuro, navegação completa por teclado e suporte a múltiplos idiomas (Português do Brasil, Português de Portugal, Inglês e Espanhol).
+• 100% Privado e Código Aberto: Sem anúncios, sem rastreamento e sem coleta de dados. Suas palavras-chave e senha ficam armazenadas apenas no chrome.storage.sync do seu navegador. Toda a filtragem acontece localmente.
+
+COMO USAR
+1. Abra o WhatsApp Web (https://web.whatsapp.com).
+2. Clique no ícone do WhatsHide na barra de ferramentas do navegador.
+3. Adicione qualquer palavra-chave (como nome de contato, grupo ou termo) e ative o interruptor.
+4. As conversas correspondentes são ocultadas imediatamente. Desative o interruptor quando quiser exibi-las novamente.
+5. (Opcional) Acesse a aba Segurança para definir uma senha no WhatsHide.
+
+CÓDIGO ABERTO E SUPORTE
+Código-fonte e suporte: https://github.com/rodvieirasilva/whatshide
+
+AVISO LEGAL (DISCLAIMER)
+O WhatsHide é uma extensão independente, não oficial e de código aberto. Esta extensão NÃO é afiliada, endossada, patrocinada nem relacionada de nenhuma forma à WhatsApp LLC ou à Meta Platforms, Inc. "WhatsApp" é uma marca registrada da WhatsApp LLC.
+
+LOCALIZED SCREENSHOTS (Drag & drop from this folder — 1280x800, 24-bit PNG, no alpha)
+--------------------------------------------------------------------------------
+1. screenshot-1-overview.png
+2. screenshot-2-keywords.png
+3. screenshot-3-security.png

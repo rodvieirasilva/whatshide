@@ -1,0 +1,73 @@
+================================================================================
+WHATSHIDE — CHROME WEB STORE LISTING (GLOBAL FIELDS)
+Version: 3.0.1
+Extension ID: hooppjkiofnpgbmokmcpppihhjdmjlbk
+================================================================================
+
+1. CATEGORY (For all languages)
+--------------------------------------------------------------------------------
+Primary Category:
+  Make Chrome Yours > Privacy & Security
+(Alternative if preferred: Productivity > Communication)
+
+2. GRAPHIC ASSETS — GLOBAL (Drag & drop from resources/01-global-assets/)
+--------------------------------------------------------------------------------
+Store icon (128x128 PNG):
+  resources/01-global-assets/icon-128.png
+
+Global screenshots (1280x800, 24-bit PNG, no alpha — up to 5):
+  resources/01-global-assets/screenshot-1-overview.png
+  resources/01-global-assets/screenshot-2-keywords.png
+  resources/01-global-assets/screenshot-3-security.png
+
+Small promo tile (440x280, 24-bit PNG, no alpha):
+  resources/01-global-assets/small-promo-440x280.png
+
+Marquee promo tile (1400x560, 24-bit PNG, no alpha):
+  resources/01-global-assets/marquee-1400x560.png
+
+Global promo video (optional):
+  (leave blank)
+
+3. ADDITIONAL FIELDS (For all languages)
+--------------------------------------------------------------------------------
+Official URL:
+  (Optional — only if you verified a domain in Google Search Console)
+
+Homepage URL:
+  https://github.com/rodvieirasilva/whatshide
+
+Support URL:
+  https://github.com/rodvieirasilva/whatshide/issues
+
+Mature content:
+  [ ] Unchecked (No)
+
+Google Analytics 4 (GA4):
+  [ ] Optional / Unchecked (WhatsHide does zero tracking)
+
+4. PRIVACY TAB / PERMISSIONS JUSTIFICATION (Reference)
+--------------------------------------------------------------------------------
+Single Purpose Description:
+  Hide private conversations on WhatsApp Web based on user-defined keywords and
+  optional password protection.
+
+Permission: storage
+  Used exclusively to save the user's keyword filter list and optional password
+  locally in chrome.storage.sync so preferences persist across browser sessions.
+
+Host permission: https://api.jsonsilo.com/*
+  Used solely to fetch the current WhatsApp Web chat-row CSS selector JSON so
+  filtering continues working if WhatsApp Web changes its DOM class names
+  (with an offline fallback built into the extension). No user data is sent.
+
+Data Usage Certification:
+  WhatsHide does NOT collect, transmit, or sell any personal or chat data.
+  All chat filtering happens 100% locally inside the user's browser.
+
+5. LOCALIZED LISTINGS (Copy & upload per language in the Store Listing dropdown)
+--------------------------------------------------------------------------------
+- English (en):              resources/02-localized/en/
+- Portuguese (Brazil, pt-BR): resources/02-localized/pt-BR/
+- Portuguese (Portugal, pt-PT): resources/02-localized/pt-PT/
+- Spanish (es):              resources/02-localized/es/

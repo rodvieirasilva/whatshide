@@ -1,7 +1,11 @@
 {
+  "appName": {
+    "message": "WhatsHide — Filtro de Privacidade para WhatsApp Web",
+    "description": "Nome da extensão na Chrome Web Store"
+  },
   "descriptionApp": {
-    "message": "Esta extensão NÃO está relacionada com WhatsApp Inc., oculta os chats privados do WhatsApp Web.",
-    "description": "Descrição do Aplicativo"
+    "message": "Oculte conversas privadas no WhatsApp Web com palavras-chave e palavra-passe. Extensão não oficial, sem ligação ao WhatsApp.",
+    "description": "Resumo na Chrome Web Store (máx. 132 caracteres)"
   },
   "defaultTitle": {
     "message": "Clique para editar os chats privados",

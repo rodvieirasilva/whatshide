@@ -108,7 +108,6 @@ export async function startContentFilter(
       ensureHideStyle(doc);
       applyChatFilter(doc, selector, activeKeywords);
     } finally {
-      observer.takeRecords();
       isApplying = false;
     }
   };

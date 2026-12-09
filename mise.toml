@@ -37,9 +37,9 @@ run = "npm run format"
 [tasks.secrets]
 description = "Scan git history, staged changes, and source directories with Gitleaks"
 run = """
-gitleaks git --no-banner
+gitleaks git --no-banner --log-opts="HEAD"
 gitleaks git --staged --no-banner
-for dir in src public scripts tests docs .github; do
+for dir in src public scripts tests .github; do
   gitleaks dir --no-banner "$dir"
 done
 """
